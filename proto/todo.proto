@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package todo;
+option go_package = "grpc-go/todo";
+
+service TodoService {
+  rpc AddTodo (TodoRequest) returns (TodoResponse);
+  rpc ListTodos (Empty) returns (TodoList);
+}
+
+message TodoRequest {
+  string title = 1;
+}
+
+message TodoResponse {
+  string message = 1;
+}
+
+message Todo {
+  string title = 1;
+  bool completed = 2;
+}
+
+message TodoList {
+  repeated Todo todos = 1;
+}
+
+message Empty {}
